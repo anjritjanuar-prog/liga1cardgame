@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>FC Cards — Admin Panel</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box}
+body{background:#04080f;color:#eef4ff;font-family:"DM Sans",sans-serif;margin:0}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:#080f1c}
+::-webkit-scrollbar-thumb{background:#1b2d50;border-radius:3px}
+.navlink{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;margin-bottom:3px;font-size:13px;font-weight:600;cursor:pointer;color:#567;border-right:2px solid transparent;transition:all .15s}
+.navlink:hover{background:rgba(255,255,255,.05);color:#eef4ff}
+.navlink.on{background:rgba(0,230,118,.1);color:#00e676;border-right-color:#00e676}
+.card{background:linear-gradient(135deg,#101d35,#152340);border:1px solid rgba(255,255,255,.07);border-radius:14px}
+.badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;display:inline-block}
+.bdgL{background:rgba(232,168,19,.2);color:#e8a813;border:1px solid rgba(232,168,19,.4)}
+.bdgE{background:rgba(206,147,216,.2);color:#ce93d8;border:1px solid rgba(206,147,216,.4)}
+.bdgR{background:rgba(79,195,247,.2);color:#4fc3f7;border:1px solid rgba(79,195,247,.4)}
+.bdgC{background:rgba(148,163,184,.2);color:#94a3b8;border:1px solid rgba(148,163,184,.4)}
+.bar{background:rgba(255,255,255,.06);border-radius:4px;height:8px;overflow:hidden}
+.barf{height:100%;border-radius:4px;transition:width .4s}
+.trow:hover{background:rgba(255,255,255,.03)}
+input,select{background:#101d35;border:1px solid rgba(255,255,255,.1);color:#eef4ff;border-radius:9px;padding:7px 11px;font-size:13px;font-family:inherit;outline:none;width:100%}
+input:focus,select:focus{border-color:#00e676}
+input[type=range]{padding:3px 0;background:transparent;cursor:pointer}
+.modalbg{background:rgba(0,0,0,.82);backdrop-filter:blur(5px)}
+.upzone{border:2px dashed rgba(255,255,255,.12);border-radius:11px;padding:22px;text-align:center;cursor:pointer;transition:all .2s}
+.upzone:hover{border-color:#00e676;background:rgba(0,230,118,.03)}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fi{animation:fi .22s ease}
+.btn{font-weight:700;border:none;border-radius:9px;padding:9px 16px;cursor:pointer;font-size:13px;font-family:inherit}
+.btnG{background:#00e676;color:#000}
+.btnD{background:#152340;border:1px solid rgba(255,255,255,.1);color:#567}
+.btnR{background:rgba(255,82,82,.12);border:1px solid rgba(255,82,82,.3);color:#ff5252}
+.btnB{background:rgba(79,195,247,.12);border:1px solid rgba(79,195,247,.3);color:#4fc3f7}
+.btnY{background:rgba(232,168,19,.12);border:1px solid rgba(232,168,19,.3);color:#e8a813}
+</style>
+</head>
+<body>
+<div style="display:flex;height:100vh;overflow:hidden">
+
+<!-- SIDEBAR -->
+<aside style="width:215px;flex-shrink:0;display:flex;flex-direction:column;background:#080f1c;border-right:1px solid rgba(255,255,255,.07);overflow-y:auto">
+  <div style="padding:18px;border-bottom:1px solid rgba(255,255,255,.07)">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:21px;color:#00e676;letter-spacing:.15em">FC CARDS</div>
+    <div style="font-size:10px;font-weight:700;color:#3d5478;letter-spacing:.2em;margin-top:1px">ADMIN PANEL</div>
+  </div>
+  <nav style="padding:14px 8px;flex:1">
+    <div id="n0" class="navlink on" onclick="go(0)">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </div>
+    <div id="n1" class="navlink" onclick="go(1)">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      Player Manager
+    </div>
+    <div id="n2" class="navlink" onclick="go(2)">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+      Pack Manager
+    </div>
+    <div id="n3" class="navlink" onclick="go(3)">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+      Upload Assets
+    </div>
+    <div id="n4" class="navlink" onclick="go(4)">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      Akun User
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.06);margin-top:14px;padding-top:10px">
+      <div class="navlink" onclick="backToGame()">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        Back to Game
+      </div>
+    </div>
+  </nav>
+  <div style="padding:12px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:11px;color:#2a3f60">
+    Liga 1 Indonesia 2025/26<br>
+    <span id="clk"></span>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main style="flex:1;display:flex;flex-direction:column;overflow:hidden">
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:12px 22px;background:#080f1c;border-bottom:1px solid rgba(255,255,255,.07);flex-shrink:0">
+    <h1 id="ptitle" style="font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:.15em;margin:0">DASHBOARD</h1>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span id="connbadge" style="font-size:11px;color:#3d5478">Checking...</span>
+      <div style="width:30px;height:30px;border-radius:50%;background:#00e676;display:flex;align-items:center;justify-content:center;color:#000;font-weight:700;font-size:13px">A</div>
+    </div>
+  </header>
+  <div id="main" style="flex:1;overflow-y:auto;padding:20px" class="fi"></div>
+</main>
+</div>
+
+<!-- TOAST -->
+<div id="toast" style="position:fixed;bottom:22px;right:22px;z-index:100;display:none">
+  <div id="tbox" style="display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:12px;font-size:13px;font-weight:600;min-width:200px;animation:fi .25s ease"></div>
+</div>
+
+<!-- CONFIRM DIALOG -->
+<div id="cov" style="display:none;position:fixed;inset:0;z-index:200" class="modalbg">
+  <div style="display:flex;align-items:center;justify-content:center;height:100%;padding:16px">
+    <div class="card fi" style="width:100%;max-width:340px;padding:22px">
+      <div id="ctitle" style="font-family:'Bebas Neue',sans-serif;font-size:18px;margin-bottom:7px"></div>
+      <div id="cmsg" style="font-size:13px;color:#6b8aad;margin-bottom:22px"></div>
+      <div style="display:flex;gap:10px">
+        <button class="btn btnD" style="flex:1" onclick="CC()">Cancel</button>
+        <button id="cok" class="btn btnR" style="flex:1">Confirm</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div id="mov" style="display:none;position:fixed;inset:0;z-index:200;overflow-y:auto" class="modalbg">
+  <div style="display:flex;align-items:flex-start;justify-content:center;min-height:100%;padding:28px 14px">
+    <div class="card fi" style="width:100%;max-width:460px">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.07)">
+        <div id="mtitle" style="font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:.1em"></div>
+        <button onclick="CM()" style="background:none;border:none;color:#567;font-size:18px;cursor:pointer">&#10005;</button>
+      </div>
+      <div id="mbody" style="padding:18px"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+var PLAYERS_DB=[{"id": 1, "name": "Thom Haye", "club": "PERSIB Bandung", "position": "CDM", "rating": 88, "rarity": "Legendary", "nation": "Indonesia"}, {"id": 2, "name": "Eliano Reijnders", "club": "PERSIB Bandung", "position": "RW", "rating": 85, "rarity": "Legendary", "nation": "Indonesia"}, {"id": 3, "name": "Saddil Ramdani", "club": "PERSIB Bandung", "position": "LW", "rating": 84, "rarity": "Legendary", "nation": "Indonesia"}, {"id": 4, "name": "Layvin Kurzawa", "club": "PERSIB Bandung", "position": "LB", "rating": 83, "rarity": "Legendary", "nation": "France"}, {"id": 5, "name": "Federico Barba", "club": "PERSIB Bandung", "position": "CB", "rating": 82, "rarity": "Legendary", "nation": "Italy"}, {"id": 6, "name": "Marc Klok", "club": "PERSIB Bandung", "position": "CM", "rating": 81, "rarity": "Epic", "nation": "Indonesia"}, {"id": 7, "name": "Andrew Jung", "club": "PERSIB Bandung", "position": "ST", "rating": 80, "rarity": "Epic", "nation": "France"}, {"id": 8, "name": "Sergio Castel", "club": "PERSIB Bandung", "position": "ST", "rating": 80, "rarity": "Epic", "nation": "Spain"}, {"id": 9, "name": "Patricio Matricardi", "club": "PERSIB Bandung", "position": "CB", "rating": 79, "rarity": "Epic", "nation": "Argentina"}, {"id": 10, "name": "Beckham Putra", "club": "PERSIB Bandung", "position": "RW", "rating": 79, "rarity": "Epic", "nation": "Indonesia"}, {"id": 11, "name": "Berguinho", "club": "PERSIB Bandung", "position": "CAM", "rating": 78, "rarity": "Epic", "nation": "Brazil"}, {"id": 12, "name": "Frans Putros", "club": "PERSIB Bandung", "position": "CB", "rating": 78, "rarity": "Epic", "nation": "Iraq"}, {"id": 13, "name": "Luciano Guaycochea", "club": "PERSIB Bandung", "position": "CAM", "rating": 77, "rarity": "Epic", "nation": "Argentina"}, {"id": 14, "name": "Teja Paku Alam", "club": "PERSIB Bandung", "position": "GK", "rating": 79, "rarity": "Epic", "nation": "Indonesia"}, {"id": 15, "name": "Adam Alis", "club": "PERSIB Bandung", "position": "CM", "rating": 76, "rarity": "Rare", "nation": "Indonesia"}, {"id": 16, "name": "Julio Cesar", "club": "PERSIB Bandung", "position": "CB", "rating": 76, "rarity": "Rare", "nation": "Brazil"}, {"id": 17, "name": "Uilliam", "club": "PERSIB Bandung", "position": "ST", "rating": 75, "rarity": "Rare", "nation": "Brazil"}, {"id": 18, "name": "Ramon Tanque", "club": "PERSIB Bandung", "position": "ST", "rating": 74, "rarity": "Rare", "nation": "Brazil"}, {"id": 19, "name": "Alfeandra Dewangga", "club": "PERSIB Bandung", "position": "CDM", "rating": 74, "rarity": "Rare", "nation": "Indonesia"}, {"id": 20, "name": "Robi Darwis", "club": "PERSIB Bandung", "position": "CDM", "rating": 73, "rarity": "Rare", "nation": "Indonesia"}, {"id": 21, "name": "Kakang Rudianto", "club": "PERSIB Bandung", "position": "CB", "rating": 73, "rarity": "Rare", "nation": "Indonesia"}, {"id": 22, "name": "Adam Przybek", "club": "PERSIB Bandung", "position": "GK", "rating": 72, "rarity": "Rare", "nation": "England"}, {"id": 23, "name": "Dedi Kusnandar", "club": "PERSIB Bandung", "position": "CDM", "rating": 70, "rarity": "Common", "nation": "Indonesia"}, {"id": 24, "name": "Kevin Pasha", "club": "PERSIB Bandung", "position": "RB", "rating": 68, "rarity": "Common", "nation": "Indonesia"}, {"id": 25, "name": "Zulkifli Lukmansyah", "club": "PERSIB Bandung", "position": "RB", "rating": 68, "rarity": "Common", "nation": "Indonesia"}, {"id": 26, "name": "Achmad Jufriyanto", "club": "PERSIB Bandung", "position": "CB", "rating": 67, "rarity": "Common", "nation": "Indonesia"}, {"id": 27, "name": "Abdul Aziz", "club": "PERSIB Bandung", "position": "CM", "rating": 68, "rarity": "Common", "nation": "Indonesia"}, {"id": 28, "name": "Nazriel Alfaro", "club": "PERSIB Bandung", "position": "CM", "rating": 65, "rarity": "Common", "nation": "Indonesia"}, {"id": 29, "name": "Athaya Zahran", "club": "PERSIB Bandung", "position": "RW", "rating": 65, "rarity": "Common", "nation": "Indonesia"}, {"id": 30, "name": "Fitrah Maulana", "club": "PERSIB Bandung", "position": "GK", "rating": 63, "rarity": "Common", "nation": "Indonesia"}, {"id": 31, "name": "Dion Markx", "club": "PERSIB Bandung", "position": "CB", "rating": 65, "rarity": "Common", "nation": "Indonesia"}, {"id": 32, "name": "Made Wirawan", "club": "PERSIB Bandung", "position": "GK", "rating": 62, "rarity": "Common", "nation": "Indonesia"}, {"id": 33, "name": "Rhaka Syafaka", "club": "PERSIB Bandung", "position": "GK", "rating": 60, "rarity": "Common", "nation": "Indonesia"}, {"id": 34, "name": "Juan Felipe Villa", "club": "Borneo FC", "position": "CAM", "rating": 84, "rarity": "Legendary", "nation": "Colombia"}, {"id": 35, "name": "Nadeo Argawinata", "club": "Borneo FC", "position": "GK", "rating": 83, "rarity": "Legendary", "nation": "Indonesia"}, {"id": 36, "name": "Kei Hirose", "club": "Borneo FC", "position": "CM", "rating": 82, "rarity": "Legendary", "nation": "Japan"}, {"id": 37, "name": "Christophe Nduwarugira", "club": "Borneo FC", "position": "CDM", "rating": 80, "rarity": "Epic", "nation": "Burundi"}, {"id": 38, "name": "Mohammad Anez", "club": "Borneo FC", "position": "CM", "rating": 79, "rarity": "Epic", "nation": "Syria"}, {"id": 39, "name": "Marcos Astina", "club": "Borneo FC", "position": "CAM", "rating": 78, "rarity": "Epic", "nation": "Argentina"}, {"id": 40, "name": "Cleylton", "club": "Borneo FC", "position": "CB", "rating": 77, "rarity": "Epic", "nation": "Brazil"}, {"id": 41, "name": "Komang Teguh", "club": "Borneo FC", "position": "CB", "rating": 76, "rarity": "Rare", "nation": "Indonesia"}, {"id": 42, "name": "Rivaldo Pakpahan", "club": "Borneo FC", "position": "CDM", "rating": 75, "rarity": "Rare", "nation": "Indonesia"}, {"id": 43, "name": "Caxambu", "club": "Borneo FC", "position": "LB", "rating": 75, "rarity": "Rare", "nation": "Brazil"}, {"id": 44, "name": "Syahrul Trisna", "club": "Borneo FC", "position": "GK", "rating": 74, "rarity": "Rare", "nation": "Indonesia"}, {"id": 45, "name": "Diego Michiels", "club": "Borneo FC", "position": "RB", "rating": 72, "rarity": "Rare", "nation": "Indonesia"}, {"id": 46, "name": "Alfharezzi Buffon", "club": "Borneo FC", "position": "RB", "rating": 70, "rarity": "Common", "nation": "Indonesia"}, {"id": 47, "name": "Ardi Idrus", "club": "Borneo FC", "position": "LB", "rating": 71, "rarity": "Common", "nation": "Indonesia"}, {"id": 48, "name": "Ahmad Agung", "club": "Borneo FC", "position": "CDM", "rating": 69, "rarity": "Common", "nation": "Indonesia"}, {"id": 49, "name": "Jordi Amat", "club": "Persija Jakarta", "position": "CB", "rating": 84, "rarity": "Legendary", "nation": "Spain"}, {"id": 50, "name": "Rizky Ridho", "club": "Persija Jakarta", "position": "CB", "rating": 82, "rarity": "Legendary", "nation": "Indonesia"}, {"id": 51, "name": "Ryo Matsumura", "club": "Persija Jakarta", "position": "CM", "rating": 81, "rarity": "Legendary", "nation": "Japan"}, {"id": 52, "name": "Witan Sulaeman", "club": "Persija Jakarta", "position": "LW", "rating": 80, "rarity": "Epic", "nation": "Indonesia"}, {"id": 53, "name": "Gustavo Dos Santos", "club": "Persija Jakarta", "position": "ST", "rating": 80, "rarity": "Epic", "nation": "Brazil"}, {"id": 54, "name": "Allano Lima", "club": "Persija Jakarta", "position": "ST", "rating": 79, "rarity": "Epic", "nation": "Brazil"}, {"id": 55, "name": "Thales", "club": "Persija Jakarta", "position": "CB", "rating": 78, "rarity": "Epic", "nation": "Brazil"}, {"id": 56, "name": "Hanif Sjahbandi", "club": "Persija Jakarta", "position": "CM", "rating": 77, "rarity": "Epic", "nation": "Indonesia"}, {"id": 57, "name": "Firza Andika", "club": "Persija Jakarta", "position": "LB", "rating": 76, "rarity": "Rare", "nation": "Indonesia"}, {"id": 58, "name": "Rio Fahmi", "club": "Persija Jakarta", "position": "RB", "rating": 75, "rarity": "Rare", "nation": "Indonesia"}, {"id": 59, "name": "Andritany Ardhiyasa", "club": "Persija Jakarta", "position": "GK", "rating": 76, "rarity": "Rare", "nation": "Indonesia"}, {"id": 60, "name": "Hansamu Yama", "club": "Persija Jakarta", "position": "CB", "rating": 74, "rarity": "Rare", "nation": "Indonesia"}, {"id": 61, "name": "Rayhan Hannan", "club": "Persija Jakarta", "position": "CDM", "rating": 73, "rarity": "Rare", "nation": "Indonesia"}, {"id": 62, "name": "Dony Pamungkas", "club": "Persija Jakarta", "position": "CAM", "rating": 74, "rarity": "Rare", "nation": "Indonesia"}, {"id": 63, "name": "Yandi Sofyan", "club": "Persija Jakarta", "position": "ST", "rating": 70, "rarity": "Common", "nation": "Indonesia"}, {"id": 64, "name": "Aditya Warman", "club": "Persija Jakarta", "position": "CM", "rating": 68, "rarity": "Common", "nation": "Indonesia"}, {"id": 65, "name": "Thijmen Goppel", "club": "Bali United", "position": "RW", "rating": 84, "rarity": "Legendary", "nation": "Netherlands"}, {"id": 66, "name": "Diego Campos", "club": "Bali United", "position": "LW", "rating": 84, "rarity": "Legendary", "nation": "Costa Rica"}, {"id": 67, "name": "Teppei Yachida", "club": "Bali United", "position": "CAM", "rating": 83, "rarity": "Legendary", "nation": "Japan"}, {"id": 68, "name": "Jordy Bruijn", "club": "Bali United", "position": "CAM", "rating": 80, "rarity": "Epic", "nation": "Netherlands"}, {"id": 69, "name": "Mirza Mustafic", "club": "Bali United", "position": "CAM", "rating": 79, "rarity": "Epic", "nation": "Luxembourg"}, {"id": 70, "name": "Boris Kopitovic", "club": "Bali United", "position": "ST", "rating": 78, "rarity": "Epic", "nation": "Montenegro"}, {"id": 71, "name": "Mike Hauptmeijer", "club": "Bali United", "position": "GK", "rating": 78, "rarity": "Epic", "nation": "Netherlands"}, {"id": 72, "name": "Jens Raven", "club": "Bali United", "position": "ST", "rating": 75, "rarity": "Rare", "nation": "Indonesia"}, {"id": 73, "name": "Ricky Fajrin", "club": "Bali United", "position": "LB", "rating": 76, "rarity": "Rare", "nation": "Indonesia"}, {"id": 74, "name": "Kadek Agung", "club": "Bali United", "position": "CM", "rating": 75, "rarity": "Rare", "nation": "Indonesia"}, {"id": 75, "name": "Brandon Wilson", "club": "Bali United", "position": "CDM", "rating": 77, "rarity": "Rare", "nation": "Australia"}, {"id": 76, "name": "Made Andhika", "club": "Bali United", "position": "RB", "rating": 74, "rarity": "Rare", "nation": "Indonesia"}, {"id": 77, "name": "Irfan Jaya", "club": "Bali United", "position": "RW", "rating": 74, "rarity": "Rare", "nation": "Indonesia"}, {"id": 78, "name": "Kadek Arel", "club": "Bali United", "position": "CB", "rating": 73, "rarity": "Rare", "nation": "Indonesia"}, {"id": 79, "name": "Bagas Adi", "club": "Bali United", "position": "CB", "rating": 71, "rarity": "Common", "nation": "Indonesia"}, {"id": 80, "name": "Rahmat Arjuna", "club": "Bali United", "position": "RW", "rating": 70, "rarity": "Common", "nation": "Indonesia"}, {"id": 81, "name": "Yuran Fernandes", "club": "PSM Makassar", "position": "CB", "rating": 82, "rarity": "Legendary", "nation": "Cape Verde"}, {"id": 82, "name": "Dusan Lagator", "club": "PSM Makassar", "position": "CB", "rating": 81, "rarity": "Legendary", "nation": "Montenegro"}, {"id": 83, "name": "Savio Roberto", "club": "PSM Makassar", "position": "CAM", "rating": 80, "rarity": "Epic", "nation": "Brazil"}, {"id": 84, "name": "Daisuke Sakai", "club": "PSM Makassar", "position": "CAM", "rating": 79, "rarity": "Epic", "nation": "Japan"}, {"id": 85, "name": "Victor Luiz", "club": "PSM Makassar", "position": "LB", "rating": 79, "rarity": "Epic", "nation": "Brazil"}, {"id": 86, "name": "Aloisio Neto", "club": "PSM Makassar", "position": "CB", "rating": 77, "rarity": "Epic", "nation": "Brazil"}, {"id": 87, "name": "Hilmansyah", "club": "PSM Makassar", "position": "GK", "rating": 78, "rarity": "Epic", "nation": "Indonesia"}, {"id": 88, "name": "Latyr Fall", "club": "PSM Makassar", "position": "ST", "rating": 77, "rarity": "Rare", "nation": "Senegal"}, {"id": 89, "name": "Akbar Tanjung", "club": "PSM Makassar", "position": "CDM", "rating": 76, "rarity": "Rare", "nation": "Indonesia"}, {"id": 90, "name": "Syahrul Lasinari", "club": "PSM Makassar", "position": "CB", "rating": 75, "rarity": "Rare", "nation": "Indonesia"}, {"id": 91, "name": "Ananda Raehan", "club": "PSM Makassar", "position": "CDM", "rating": 74, "rarity": "Rare", "nation": "Indonesia"}, {"id": 92, "name": "Rizky Eka Pratama", "club": "PSM Makassar", "position": "LW", "rating": 74, "rarity": "Rare", "nation": "Indonesia"}, {"id": 93, "name": "Muhammad Arfan", "club": "PSM Makassar", "position": "CDM", "rating": 72, "rarity": "Common", "nation": "Indonesia"}, {"id": 94, "name": "Reza Arya", "club": "PSM Makassar", "position": "GK", "rating": 70, "rarity": "Common", "nation": "Indonesia"}, {"id": 95, "name": "Gledson", "club": "PSM Makassar", "position": "CDM", "rating": 70, "rarity": "Common", "nation": "Brazil"}, {"id": 96, "name": "Marselino Ferdinan", "club": "Persebaya", "position": "CAM", "rating": 84, "rarity": "Legendary", "nation": "Indonesia"}, {"id": 97, "name": "Paulo Gali Freitas", "club": "Persebaya", "position": "ST", "rating": 83, "rarity": "Legendary", "nation": "Timor-Leste"}, {"id": 98, "name": "Damian Lizio", "club": "Persebaya", "position": "CAM", "rating": 80, "rarity": "Epic", "nation": "Argentina"}, {"id": 99, "name": "Taisei Marukawa", "club": "Persebaya", "position": "LW", "rating": 79, "rarity": "Epic", "nation": "Japan"}, {"id": 100, "name": "Ernando Ari", "club": "Persebaya", "position": "GK", "rating": 80, "rarity": "Epic", "nation": "Indonesia"}, {"id": 101, "name": "Syaiful Indra", "club": "Persebaya", "position": "CB", "rating": 75, "rarity": "Rare", "nation": "Indonesia"}, {"id": 102, "name": "Osvaldo Haay", "club": "Persebaya", "position": "RW", "rating": 74, "rarity": "Rare", "nation": "Indonesia"}, {"id": 103, "name": "Moch Fawaz", "club": "Persebaya", "position": "RB", "rating": 73, "rarity": "Rare", "nation": "Indonesia"}, {"id": 104, "name": "Miftahul Hamdi", "club": "Persebaya", "position": "CM", "rating": 72, "rarity": "Common", "nation": "Indonesia"}, {"id": 105, "name": "Rizky Bagaskara", "club": "Persebaya", "position": "RW", "rating": 72, "rarity": "Common", "nation": "Indonesia"}, {"id": 106, "name": "Stefano Lilipaly", "club": "Dewa United", "position": "CAM", "rating": 83, "rarity": "Legendary", "nation": "Indonesia"}, {"id": 107, "name": "Ciro Alves", "club": "Dewa United", "position": "LW", "rating": 82, "rarity": "Legendary", "nation": "Brazil"}, {"id": 108, "name": "Paulo Victor", "club": "Dewa United", "position": "GK", "rating": 81, "rarity": "Legendary", "nation": "Brazil"}, {"id": 109, "name": "Victor Andrade", "club": "Dewa United", "position": "RW", "rating": 80, "rarity": "Epic", "nation": "Brazil"}, {"id": 110, "name": "Privat Mbarga", "club": "Dewa United", "position": "ST", "rating": 78, "rarity": "Epic", "nation": "Cameroon"}, {"id": 111, "name": "Zulham Zamrun", "club": "Dewa United", "position": "LW", "rating": 77, "rarity": "Epic", "nation": "Indonesia"}, {"id": 112, "name": "Ricky Kambuaya", "club": "Dewa United", "position": "CM", "rating": 77, "rarity": "Epic", "nation": "Indonesia"}, {"id": 113, "name": "Rahmat Irianto", "club": "Dewa United", "position": "CDM", "rating": 76, "rarity": "Rare", "nation": "Indonesia"}, {"id": 114, "name": "Ambrizal Umanailo", "club": "Dewa United", "position": "CB", "rating": 73, "rarity": "Rare", "nation": "Indonesia"}, {"id": 115, "name": "Nazar Nurzaidin", "club": "Dewa United", "position": "RB", "rating": 70, "rarity": "Common", "nation": "Indonesia"}, {"id": 116, "name": "Diego Murillo", "club": "Arema FC", "position": "ST", "rating": 82, "rarity": "Legendary", "nation": "Colombia"}, {"id": 117, "name": "Renshi Yamaguchi", "club": "Arema FC", "position": "CM", "rating": 80, "rarity": "Epic", "nation": "Japan"}, {"id": 118, "name": "Evan Dimas", "club": "Arema FC", "position": "CM", "rating": 78, "rarity": "Epic", "nation": "Indonesia"}, {"id": 119, "name": "Dedik Setiawan", "club": "Arema FC", "position": "ST", "rating": 78, "rarity": "Epic", "nation": "Indonesia"}, {"id": 120, "name": "Adilson Maringa", "club": "Arema FC", "position": "LW", "rating": 77, "rarity": "Epic", "nation": "Mozambique"}, {"id": 121, "name": "Welber Jardim", "club": "Arema FC", "position": "CB", "rating": 76, "rarity": "Rare", "nation": "Brazil"}, {"id": 122, "name": "Bagas Kaffa", "club": "Arema FC", "position": "RB", "rating": 74, "rarity": "Rare", "nation": "Indonesia"}, {"id": 123, "name": "David Maulana", "club": "Arema FC", "position": "LW", "rating": 73, "rarity": "Rare", "nation": "Indonesia"}, {"id": 124, "name": "Satria Tama", "club": "Arema FC", "position": "GK", "rating": 72, "rarity": "Rare", "nation": "Indonesia"}, {"id": 125, "name": "Rheinaldo", "club": "Arema FC", "position": "LB", "rating": 70, "rarity": "Common", "nation": "Indonesia"}, {"id": 126, "name": "Bruno Cantanhede", "club": "Persita", "position": "ST", "rating": 82, "rarity": "Legendary", "nation": "Portugal"}, {"id": 127, "name": "Beto Goncalves", "club": "Persita", "position": "ST", "rating": 79, "rarity": "Epic", "nation": "Portugal"}, {"id": 128, "name": "Arthur Sales", "club": "Persita", "position": "RW", "rating": 78, "rarity": "Epic", "nation": "Brazil"}, {"id": 129, "name": "Kim Jeffrey Kurniawan", "club": "Persita", "position": "CM", "rating": 77, "rarity": "Epic", "nation": "Indonesia"}, {"id": 130, "name": "Ogi Hendrawan", "club": "Persita", "position": "GK", "rating": 77, "rarity": "Rare", "nation": "Indonesia"}, {"id": 131, "name": "Hasim Kipuw", "club": "Persita", "position": "CB", "rating": 75, "rarity": "Rare", "nation": "Indonesia"}, {"id": 132, "name": "Rezky Ikhwan", "club": "Persita", "position": "LW", "rating": 72, "rarity": "Common", "nation": "Indonesia"}, {"id": 133, "name": "Rifky Septiawan", "club": "Persita", "position": "CDM", "rating": 71, "rarity": "Common", "nation": "Indonesia"}, {"id": 134, "name": "Julian Schwarzer", "club": "Malut United", "position": "ST", "rating": 80, "rarity": "Epic", "nation": "Australia"}, {"id": 135, "name": "Igbokwe Obiora", "club": "Malut United", "position": "ST", "rating": 79, "rarity": "Epic", "nation": "Nigeria"}, {"id": 136, "name": "Ferdiansyah", "club": "Malut United", "position": "LW", "rating": 76, "rarity": "Rare", "nation": "Indonesia"}, {"id": 137, "name": "Rachmad Hidayat", "club": "Malut United", "position": "GK", "rating": 75, "rarity": "Rare", "nation": "Indonesia"}, {"id": 138, "name": "Wendly Lay", "club": "Malut United", "position": "CB", "rating": 73, "rarity": "Rare", "nation": "Indonesia"}, {"id": 139, "name": "Faiz Maulana", "club": "Malut United", "position": "LB", "rating": 72, "rarity": "Rare", "nation": "Indonesia"}, {"id": 140, "name": "Yayuk Basuki", "club": "Malut United", "position": "CDM", "rating": 70, "rarity": "Common", "nation": "Indonesia"}, {"id": 141, "name": "Pratama Arhan", "club": "PERSIS Solo", "position": "LB", "rating": 80, "rarity": "Epic", "nation": "Indonesia"}, {"id": 142, "name": "Myrto Uzuni", "club": "PERSIS Solo", "position": "LW", "rating": 79, "rarity": "Epic", "nation": "Albania"}, {"id": 143, "name": "Serge Mauricette", "club": "PERSIS Solo", "position": "ST", "rating": 79, "rarity": "Epic", "nation": "France"}, {"id": 144, "name": "Paulo Henrique", "club": "PERSIS Solo", "position": "CB", "rating": 76, "rarity": "Rare", "nation": "Brazil"}, {"id": 145, "name": "Raphael Maitimo", "club": "PERSIS Solo", "position": "CM", "rating": 76, "rarity": "Rare", "nation": "Indonesia"}, {"id": 146, "name": "Fauzan Arrasyid", "club": "PERSIS Solo", "position": "GK", "rating": 74, "rarity": "Rare", "nation": "Indonesia"}, {"id": 147, "name": "Dimas Julionur", "club": "PERSIS Solo", "position": "CB", "rating": 70, "rarity": "Common", "nation": "Indonesia"}, {"id": 148, "name": "Dino Andrade", "club": "Madura United", "position": "ST", "rating": 82, "rarity": "Legendary", "nation": "Portugal"}, {"id": 149, "name": "Frets Butuan", "club": "Madura United", "position": "LW", "rating": 79, "rarity": "Epic", "nation": "Indonesia"}, {"id": 150, "name": "Yuki Sato", "club": "Madura United", "position": "CM", "rating": 78, "rarity": "Epic", "nation": "Japan"}, {"id": 151, "name": "Renan Silva", "club": "Madura United", "position": "CB", "rating": 77, "rarity": "Epic", "nation": "Brazil"}, {"id": 152, "name": "Ahmad Bustomi", "club": "Madura United", "position": "CDM", "rating": 74, "rarity": "Rare", "nation": "Indonesia"}, {"id": 153, "name": "Andik Vermansah", "club": "Madura United", "position": "RW", "rating": 73, "rarity": "Rare", "nation": "Indonesia"}, {"id": 154, "name": "Hendro Siswanto", "club": "Madura United", "position": "GK", "rating": 72, "rarity": "Common", "nation": "Indonesia"}, {"id": 155, "name": "Fabiano Beltrame", "club": "Persik Kediri", "position": "CB", "rating": 80, "rarity": "Epic", "nation": "Brazil"}, {"id": 156, "name": "Yoo Jae-hoon", "club": "Persik Kediri", "position": "CM", "rating": 78, "rarity": "Epic", "nation": "South Korea"}, {"id": 157, "name": "Ciro Henrique", "club": "Persik Kediri", "position": "ST", "rating": 77, "rarity": "Rare", "nation": "Brazil"}, {"id": 158, "name": "Muhammad Imam", "club": "Persik Kediri", "position": "GK", "rating": 73, "rarity": "Rare", "nation": "Indonesia"}, {"id": 159, "name": "Rangga Muslim", "club": "Persik Kediri", "position": "CM", "rating": 72, "rarity": "Common", "nation": "Indonesia"}, {"id": 160, "name": "Agus Setyawan", "club": "Persik Kediri", "position": "LB", "rating": 70, "rarity": "Common", "nation": "Indonesia"}, {"id": 161, "name": "Mekan Shamsiev", "club": "PSBS Biak", "position": "CM", "rating": 78, "rarity": "Epic", "nation": "Turkmenistan"}, {"id": 162, "name": "Bonai Yoku", "club": "PSBS Biak", "position": "ST", "rating": 76, "rarity": "Rare", "nation": "Indonesia"}, {"id": 163, "name": "Haisam Toileab", "club": "PSBS Biak", "position": "LW", "rating": 75, "rarity": "Rare", "nation": "Sudan"}, {"id": 164, "name": "Theo Kilapong", "club": "PSBS Biak", "position": "CB", "rating": 72, "rarity": "Common", "nation": "Indonesia"}, {"id": 165, "name": "Muhammad Safii", "club": "PSBS Biak", "position": "GK", "rating": 71, "rarity": "Common", "nation": "Indonesia"}, {"id": 166, "name": "Frengky Mofu", "club": "PSBS Biak", "position": "CDM", "rating": 70, "rarity": "Common", "nation": "Indonesia"}, {"id": 167, "name": "Javier Castillo", "club": "Semen Padang", "position": "ST", "rating": 78, "rarity": "Epic", "nation": "Colombia"}, {"id": 168, "name": "Fachruddin Aryanto", "club": "Semen Padang", "position": "CB", "rating": 75, "rarity": "Rare", "nation": "Indonesia"}, {"id": 169, "name": "Vendry Mofu", "club": "Semen Padang", "position": "CM", "rating": 74, "rarity": "Rare", "nation": "Indonesia"}, {"id": 170, "name": "Jandia Eka", "club": "Semen Padang", "position": "GK", "rating": 73, "rarity": "Rare", "nation": "Indonesia"}, {"id": 171, "name": "Ricky Kayame", "club": "Semen Padang", "position": "LW", "rating": 72, "rarity": "Common", "nation": "Indonesia"}, {"id": 172, "name": "Robby Zulkarnain", "club": "Semen Padang", "position": "CDM", "rating": 70, "rarity": "Common", "nation": "Indonesia"}, {"id": 173, "name": "David da Silva", "club": "Bhayangkara", "position": "ST", "rating": 80, "rarity": "Epic", "nation": "Brazil"}, {"id": 174, "name": "Alexis Messidoro", "club": "Bhayangkara", "position": "LW", "rating": 76, "rarity": "Rare", "nation": "France"}, {"id": 175, "name": "Hamka Hamzah", "club": "Bhayangkara", "position": "CB", "rating": 75, "rarity": "Rare", "nation": "Indonesia"}, {"id": 176, "name": "Nanda Pradifta", "club": "Bhayangkara", "position": "CAM", "rating": 73, "rarity": "Rare", "nation": "Indonesia"}, {"id": 177, "name": "Fareed Sadat", "club": "Bhayangkara", "position": "CDM", "rating": 71, "rarity": "Common", "nation": "Afghanistan"}, {"id": 178, "name": "Taufan Pawe", "club": "Bhayangkara", "position": "CM", "rating": 70, "rarity": "Common", "nation": "Indonesia"}, {"id": 179, "name": "Pedro Santos", "club": "PSIM Yogyakarta", "position": "CM", "rating": 77, "rarity": "Rare", "nation": "Portugal"}, {"id": 180, "name": "Juan Carlos Bustos", "club": "PSIM Yogyakarta", "position": "RW", "rating": 75, "rarity": "Rare", "nation": "Colombia"}, {"id": 181, "name": "Bayu Gatra", "club": "PSIM Yogyakarta", "position": "ST", "rating": 73, "rarity": "Rare", "nation": "Indonesia"}, {"id": 182, "name": "Hargianto", "club": "PSIM Yogyakarta", "position": "CM", "rating": 73, "rarity": "Rare", "nation": "Indonesia"}, {"id": 183, "name": "Teguh Aminudin", "club": "PSIM Yogyakarta", "position": "GK", "rating": 71, "rarity": "Common", "nation": "Indonesia"}, {"id": 184, "name": "Eka Ramdani", "club": "PSIM Yogyakarta", "position": "CDM", "rating": 70, "rarity": "Common", "nation": "Indonesia"}, {"id": 185, "name": "Ronald Fagundez", "club": "Persijap Jepara", "position": "ST", "rating": 78, "rarity": "Epic", "nation": "Uruguay"}, {"id": 186, "name": "Matias Conti", "club": "Persijap Jepara", "position": "CM", "rating": 76, "rarity": "Rare", "nation": "Argentina"}, {"id": 187, "name": "Bagus Kahfi", "club": "Persijap Jepara", "position": "ST", "rating": 74, "rarity": "Rare", "nation": "Indonesia"}, {"id": 188, "name": "Alvan Agustino", "club": "Persijap Jepara", "position": "GK", "rating": 70, "rarity": "Common", "nation": "Indonesia"}, {"id": 189, "name": "Deni Solihin", "club": "Persijap Jepara", "position": "CDM", "rating": 69, "rarity": "Common", "nation": "Indonesia"}];
+
+// ─── State ───────────────────────────────────────────────────
+var S = {
+  pg: 0,
+  edits: {},
+  rates: {Common:70, Rare:20, Epic:8, Legendary:2},
+  assets: {players:{}, clubs:{}, cards:{}},
+  filt: {q:"", club:"", pos:"", rar:""},
+  sort: {f:"id", d:"asc"},
+  confCb: null,
+  pendImg: null
+};
+
+// ─── Boot ────────────────────────────────────────────────────
+window.onload = function() {
+  try { Object.assign(S.edits,  JSON.parse(localStorage.getItem("fc_admin_edits")||"{}")); } catch(e) {}
+  try { Object.assign(S.rates,  JSON.parse(localStorage.getItem("packRates")||"{}")); } catch(e) {}
+  try { Object.assign(S.assets, JSON.parse(localStorage.getItem("fc_admin_assets")||"{}")); } catch(e) {}
+  setInterval(function(){ var el=document.getElementById("clk"); if(el) el.textContent=new Date().toLocaleTimeString("id-ID"); }, 1000);
+  connCheck();
+  render(0);
+};
+
+function connCheck() {
+  var n = Object.keys(localStorage).filter(function(k){ return k.indexOf("fc_")===0; }).length;
+  var el = document.getElementById("connbadge");
+  if (!el) return;
+  el.innerHTML = n>2 ? "<span style='color:#00e676'>&#9679;</span> Game connected" : "<span style='color:#ffd600'>&#9675;</span> Open game first";
+}
+
+function backToGame() {
+  var p = localStorage.getItem("fc_game_path");
+  if (p) { window.location.href = p; return; }
+  window.location.href = "../fc-cards-v4-result.html";
+}
+
+// ─── Nav ─────────────────────────────────────────────────────
+function go(pg) { render(pg); }
+
+function render(pg) {
+  S.pg = pg;
+  var titles = ["DASHBOARD","PLAYER MANAGER","PACK MANAGER","UPLOAD ASSETS","AKUN USER"];
+  for (var i=0; i<5; i++) {
+    var el = document.getElementById("n"+i);
+    if (el) { el.className = "navlink" + (i===pg?" on":""); }
+  }
+  document.getElementById("ptitle").textContent = titles[pg];
+  var m = document.getElementById("main");
+  m.className = "fi"; void m.offsetWidth;
+  connCheck();
+  if (pg===0) pgDash();
+  else if (pg===1) pgPlayers();
+  else if (pg===2) pgPacks();
+  else if (pg===3) pgUploads();
+  else if (pg===4) pgUsers();
+}
+
+// ─── Helpers ─────────────────────────────────────────────────
+function getPlayers() {
+  return PLAYERS_DB.map(function(p){
+    return Object.assign({}, p, S.edits[p.id]||{});
+  }).filter(function(p){ return !p._del; });
+}
+
+function rcls(r) {
+  var m = {Legendary:"bdgL", Epic:"bdgE", Rare:"bdgR", Common:"bdgC"};
+  return "<span class='badge " + (m[r]||"bdgC") + "'>" + r + "</span>";
+}
+function rcol(r) {
+  var m = {Legendary:"#e8a813", Epic:"#ce93d8", Rare:"#4fc3f7", Common:"#94a3b8"};
+  return m[r]||"#94a3b8";
+}
+function pcol(p) {
+  var m = {GK:"#f59e0b",LB:"#10b981",CB:"#10b981",RB:"#10b981",CDM:"#6366f1",CM:"#3b82f6",CAM:"#8b5cf6",LW:"#ef4444",RW:"#ef4444",ST:"#ef4444",CF:"#f97316"};
+  return m[p]||"#3b82f6";
+}
+function ratcol(r) {
+  if (r>=88) return "#fbbf24";
+  if (r>=82) return "#c084fc";
+  if (r>=75) return "#34d399";
+  if (r>=70) return "#60a5fa";
+  return "#94a3b8";
+}
+function esc(s) {
+  return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+
+function toast(msg, type) {
+  var bx = document.getElementById("tbox");
+  var cols = {ok:"rgba(0,230,118,.3)", err:"rgba(255,82,82,.3)", info:"rgba(79,195,247,.3)"};
+  var fcols = {ok:"#00e676", err:"#ff5252", info:"#4fc3f7"};
+  var icons = {ok:"&#10003;", err:"&#10007;", info:"&#8505;"};
+  type = type||"ok";
+  bx.style.cssText = "display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:12px;font-size:13px;font-weight:600;min-width:200px;animation:fi .25s ease;background:#152340;border:1px solid "+cols[type]+";color:"+fcols[type];
+  bx.innerHTML = "<span>" + icons[type] + "</span><span>" + esc(msg) + "</span>";
+  document.getElementById("toast").style.display = "block";
+  clearTimeout(S._tt);
+  S._tt = setTimeout(function(){ document.getElementById("toast").style.display="none"; }, 3000);
+}
+
+function confirm2(title, msg, cb, btn) {
+  document.getElementById("ctitle").textContent = title;
+  document.getElementById("cmsg").textContent = msg;
+  document.getElementById("cok").textContent = btn||"Confirm";
+  S.confCb = cb;
+  document.getElementById("cov").style.display = "block";
+}
+function CC() { document.getElementById("cov").style.display="none"; S.confCb=null; }
+document.getElementById("cok").onclick = function(){ CC(); if(S.confCb) S.confCb(); };
+
+function OM(title, html) {
+  document.getElementById("mtitle").textContent = title;
+  document.getElementById("mbody").innerHTML = html;
+  document.getElementById("mov").style.display = "block";
+}
+function CM() { document.getElementById("mov").style.display = "none"; }
+
+function lsSize() {
+  var t=0;
+  try { for(var k in localStorage){ t+=(localStorage.getItem(k)||"").length*2; } } catch(e) {}
+  return t>1048576 ? (t/1048576).toFixed(1)+" MB" : (t/1024).toFixed(0)+" KB";
+}
+
+// ═══════════════════════════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════════════════════════
+function pgDash() {
+  var players = getPlayers();
+  var total = players.length;
+  var byR = {Legendary:0, Epic:0, Rare:0, Common:0};
+  var byClub = {}, byPos = {};
+  players.forEach(function(p){
+    byR[p.rarity] = (byR[p.rarity]||0)+1;
+    byClub[p.club] = (byClub[p.club]||0)+1;
+    byPos[p.position] = (byPos[p.position]||0)+1;
+  });
+
+  var coins=0, gems=0, coll=0, wins=0, losses=0, draws=0, packs=0, squad=[], manXp=0;
+  try { coins = parseInt(localStorage.getItem("fc_coins")||"0"); } catch(e) {}
+  try { gems  = parseInt(localStorage.getItem("fc_gems")||"0"); } catch(e) {}
+  try { coll  = JSON.parse(localStorage.getItem("fc_collection")||"[]").length; } catch(e) {}
+  try { squad = JSON.parse(localStorage.getItem("fc_squad")||"[]").filter(function(x){return x!=null;}); } catch(e) {}
+  try { manXp = parseInt(localStorage.getItem("fc_manager_xp")||"0"); } catch(e) {}
+  try {
+    var st = JSON.parse(localStorage.getItem("fc_stats")||"{}");
+    wins=st.wins||0; losses=st.losses||0; draws=st.draws||0; packs=st.packsOpened||0;
+  } catch(e) {}
+  var editsActive  = Object.keys(S.edits).filter(function(k){ return S.edits[k] && !S.edits[k]._del; }).length;
+  var editsDeleted = Object.keys(S.edits).filter(function(k){ return S.edits[k] && S.edits[k]._del; }).length;
+  var customRates  = !!localStorage.getItem("packRates");
+  var assetsUpl    = Object.keys(S.assets.players||{}).length + Object.keys(S.assets.clubs||{}).length;
+
+  var connected = Object.keys(localStorage).filter(function(k){ return k.indexOf("fc_")===0; }).length > 2;
+  var avg = (players.reduce(function(s,p){ return s+p.rating; },0)/total).toFixed(1);
+  var top5 = players.slice().sort(function(a,b){ return b.rating-a.rating; }).slice(0,5);
+  var topClubs = Object.keys(byClub).map(function(c){ return {c:c,n:byClub[c]}; }).sort(function(a,b){ return b.n-a.n; }).slice(0,6);
+
+  var h = "";
+
+  if (!connected) {
+    h += "<div style='background:rgba(255,214,0,.07);border:1px solid rgba(255,214,0,.2);border-radius:11px;padding:11px 15px;margin-bottom:18px;font-size:12px;color:#ffd600;display:flex;gap:8px'>";
+    h += "<span>&#9888;</span><span>Game data not found. Open <b>fc-cards-v4-result.html</b> first.</span></div>";
+  }
+
+  // Stat cards
+  h += "<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:18px'>";
+  [{l:"TOTAL",v:total,c:"#00e676"},{l:"LEGENDARY",v:byR.Legendary,c:"#e8a813"},{l:"EPIC",v:byR.Epic,c:"#ce93d8"},{l:"RARE",v:byR.Rare,c:"#4fc3f7"},{l:"COMMON",v:byR.Common,c:"#94a3b8"}].forEach(function(s){
+    h += "<div class='card' style='padding:14px'>";
+    h += "<div style='font-size:9px;font-weight:700;letter-spacing:.12em;color:#3d5478;margin-bottom:6px'>" + s.l + "</div>";
+    h += "<div style='font-family:\"Bebas Neue\",sans-serif;font-size:30px;color:" + s.c + "'>" + s.v + "</div>";
+    h += "<div style='font-size:10px;color:#2a3f60'>" + ((s.v/total)*100).toFixed(1) + "% of total</div>";
+    h += "</div>";
+  });
+  h += "</div>";
+
+  // Live game data
+  h += "<div class='card' style='padding:16px;margin-bottom:18px'>";
+  h += "<div style='font-family:\"Bebas Neue\",sans-serif;font-size:13px;letter-spacing:.12em;color:#3d5478;margin-bottom:12px'>LIVE GAME DATA <span style='font-size:11px;color:" + (connected?"#00e676":"#ffd600") + "'>" + (connected?"CONNECTED":"NOT CONNECTED") + "</span></div>";
+  h += "<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:9px;margin-bottom:12px'>";
+  [{l:"COINS",v:coins.toLocaleString(),c:"#e8a813"},{l:"GEMS",v:gems,c:"#ce93d8"},{l:"COLLECTION",v:coll,c:"#4fc3f7"},{l:"SQUAD",v:squad.length+"/11",c:"#00e676"},{l:"WINS",v:wins,c:"#00e676"},{l:"LOSSES",v:losses,c:"#ff5252"},{l:"DRAWS",v:draws,c:"#ffd600"},{l:"PACKS OPENED",v:packs,c:"#4fc3f7"},{l:"MANAGER XP",v:manXp.toLocaleString(),c:"#ce93d8"}].forEach(function(s){
+    h += "<div style='background:#0c1526;border-radius:9px;padding:10px;text-align:center'>";
+    h += "<div style='font-size:8px;font-weight:700;letter-spacing:.1em;color:#3d5478'>" + s.l + "</div>";
+    h += "<div style='font-family:\"Bebas Neue\",sans-serif;font-size:20px;color:" + s.c + "'>" + s.v + "</div>";
+    h += "</div>";
+  });
+  h += "</div>";
+  h += "<div style='display:flex;gap:9px;flex-wrap:wrap'>";
+  h += "<button class='btn btnY' onclick='giveCoins()'>+ 10k Coins</button>";
+  h += "<button class='btn' style='background:rgba(206,147,216,.1);border:1px solid rgba(206,147,216,.3);color:#ce93d8' onclick='giveGems()'>+ 500 Gems</button>";
+  h += "<button class='btn btnR' onclick='resetGame()'>Reset Game Data</button>";
+  h += "<button class='btn btnD' onclick='pgDash()'>&#8635; Refresh</button>";
+  h += "<button class='btn btnB' onclick='openGame()'>&#9654; Open Game</button>";
+  h += "</div>";
+  // Admin sync status strip
+  h += "<div style='margin-top:10px;padding:9px 12px;border-radius:9px;background:#0c1526;display:flex;flex-wrap:wrap;gap:10px;align-items:center'>";
+  h += "<span style='font-size:10px;font-weight:700;letter-spacing:.1em;color:#3d5478'>SYNC STATUS</span>";
+  h += "<span style='font-size:11px;color:" + (editsActive>0?"#e8a813":"#567") + "'>" + editsActive + " player edits active</span>";
+  if (editsDeleted>0) h += "<span style='font-size:11px;color:#ff5252'>" + editsDeleted + " deleted</span>";
+  h += "<span style='font-size:11px;color:" + (customRates?"#00e676":"#567") + "'>Pack rates: " + (customRates?"CUSTOM &#10003;":"default") + "</span>";
+  if (assetsUpl>0) h += "<span style='font-size:11px;color:#4fc3f7'>" + assetsUpl + " assets uploaded</span>";
+  if (!connected) h += "<span style='font-size:11px;font-weight:700;color:#ffd600'>&#9888; Open game first to sync</span>";
+  h += "</div>";
+  h += "</div>";
+
+  // Grids
+  h += "<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px'>";
+
+  // Rarity dist
+  h += "<div class='card' style='padding:16px'>";
+  h += "<div style='font-family:\"Bebas Neue\",sans-serif;font-size:13px;letter-spacing:.12em;color:#3d5478;margin-bottom:12px'>RARITY DISTRIBUTION</div>";
+  ["Legendary","Epic","Rare","Common"].forEach(function(r){
+    var n=byR[r], pct=((n/total)*100).toFixed(1);
+    h += "<div style='margin-bottom:10px'>";
+    h += "<div style='display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px'>";
+    h += "<span style='font-weight:700;color:" + rcol(r) + "'>" + r + "</span>";
+    h += "<span style='color:#3d5478'>" + n + " (" + pct + "%)</span></div>";
+    h += "<div class='bar'><div class='barf' style='width:" + pct + "%;background:" + rcol(r) + "'></div></div></div>";
+  });
+  h += "</div>";
+
+  // Top clubs
+  h += "<div class='card' style='padding:16px'>";
+  h += "<div style='font-family:\"Bebas Neue\",sans-serif;font-size:13px;letter-spacing:.12em;color:#3d5478;margin-bottom:12px'>TOP CLUBS</div>";
+  topClubs.forEach(function(item,i){
+    h += "<div style='display:flex;align-items:center;justify-content:space-between;margin-bottom:9px'>";
+    h += "<div style='display:flex;align-items:center;gap:7px'>";
+    h += "<span style='width:18px;height:18px;border-radius:50%;background:#152340;color:#4fc3f7;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center'>" + (i+1) + "</span>";
+    h += "<span style='font-size:12px;font-weight:600;color:#d0e4f5'>" + esc(item.c) + "</span></div>";
+    h += "<span style='font-weight:700;font-size:12px;color:#00e676'>" + item.n + "</span></div>";
+  });
+  h += "</div>";
+
+  // Top rated
+  h += "<div class='card' style='padding:16px'>";
+  h += "<div style='font-family:\"Bebas Neue\",sans-serif;font-size:13px;letter-spacing:.12em;color:#3d5478;margin-bottom:12px'>TOP RATED</div>";
+  top5.forEach(function(p,i){
+    h += "<div style='display:flex;align-items:center;justify-content:space-between;margin-bottom:9px'>";
+    h += "<div style='display:flex;align-items:center;gap:7px'>";
+    h += "<span style='width:18px;height:18px;border-radius:50%;background:#152340;color:#e8a813;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center'>" + (i+1) + "</span>";
+    h += "<div><div style='font-size:12px;font-weight:600;color:#d0e4f5'>" + esc(p.name) + "</div>";
+    h += "<div style='font-size:10px;color:#3d5478'>" + esc(p.club) + "</div></div></div>";
+    h += "<div style='text-align:right'><div style='font-family:\"Bebas Neue\",sans-serif;font-size:17px;color:" + ratcol(p.rating) + "'>" + p.rating + "</div>";
+    h += rcls(p.rarity) + "</div></div>";
+  });
+  h += "</div>";
+
+  h += "</div>";
+  document.getElementById("main").innerHTML = h;
+}
+
+function openGame() {
+  var p = localStorage.getItem("fc_game_path");
+  if (p) { window.open(p, "_blank"); return; }
+  window.open("../fc-cards-v4-result.html", "_blank");
+}
+
+function giveCoins() {
+  var c = parseInt(localStorage.getItem("fc_coins")||"0");
+  localStorage.setItem("fc_coins", c+10000);
+  toast("+10,000 coins added!"); pgDash();
+}
+function giveGems() {
+  var c = parseInt(localStorage.getItem("fc_gems")||"0");
+  localStorage.setItem("fc_gems", c+500);
+  toast("+500 gems added!"); pgDash();
+}
+function resetGame() {
+  confirm2("Reset Game Data", "Wipe ALL game progress? Cannot be undone!", function(){
+    var keep = ["fc_admin_edits","fc_admin_assets","packRates","fc_manager_xp"];
+    Object.keys(localStorage).forEach(function(k){
+      if (k.indexOf("fc_")===0 && keep.indexOf(k)===-1) localStorage.removeItem(k);
+    });
+    toast("Game data reset!","err"); pgDash();
+  }, "Reset");
+}
+
+// ═══════════════════════════════════════════════════════
+// PLAYER MANAGER
+// ═══════════════════════════════════════════════════════
+function pgPlayers() {
+  var all = getPlayers();
+  var f = S.filt;
+  var filtered = all.filter(function(p){
+    if (f.q && p.name.toLowerCase().indexOf(f.q.toLowerCase())===-1 && p.club.toLowerCase().indexOf(f.q.toLowerCase())===-1) return false;
+    if (f.club && p.club!==f.club) return false;
+    if (f.pos  && p.position!==f.pos) return false;
+    if (f.rar  && p.rarity!==f.rar) return false;
+    return true;
+  });
+  var sf=S.sort.f, sd=S.sort.d;
+  filtered.sort(function(a,b){
+    var va=a[sf], vb=b[sf];
+    if (typeof va==="string"){va=va.toLowerCase();vb=vb.toLowerCase();}
+    return sd==="asc"?(va>vb?1:-1):(va<vb?1:-1);
+  });
+
+  var clubs=[], poss=[];
+  all.forEach(function(p){
+    if (clubs.indexOf(p.club)===-1) clubs.push(p.club);
+    if (poss.indexOf(p.position)===-1) poss.push(p.position);
+  });
+  clubs.sort(); poss.sort();
+
+  var h = "";
+  h += "<div class='card' style='padding:13px;margin-bottom:13px'>";
+  h += "<div style='display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:9px;margin-bottom:9px'>";
+  h += "<input placeholder='Search name/club...' value='" + esc(f.q) + "' oninput='S.filt.q=this.value;pgPlayers()' style='grid-column:span 2'>";
+
+  h += "<select onchange='S.filt.club=this.value;pgPlayers()'><option value=''>All Clubs</option>";
+  clubs.forEach(function(c){ h += "<option value='" + esc(c) + "'" + (c===f.club?" selected":"") + ">" + esc(c) + "</option>"; });
+  h += "</select>";
+
+  h += "<select onchange='S.filt.pos=this.value;pgPlayers()'><option value=''>All Positions</option>";
+  poss.forEach(function(p){ h += "<option value='" + esc(p) + "'" + (p===f.pos?" selected":"") + ">" + p + "</option>"; });
+  h += "</select></div>";
+
+  h += "<div style='display:flex;align-items:center;justify-content:space-between'>";
+  h += "<div style='display:flex;gap:7px;flex-wrap:wrap' id='rarbtnwrap'></div>";
+  h += "<div style='display:flex;align-items:center;gap:9px'>";
+  h += "<span style='font-size:11px;color:#3d5478'>" + filtered.length + " / " + all.length + "</span>";
+  h += "<button class='btn btnG' style='padding:5px 12px;font-size:12px' onclick='openAdd()'>+ Add Player</button>";
+  h += "</div></div></div>";
+
+  // Table
+  h += "<div class='card' style='overflow:hidden'><div style='overflow-x:auto'>";
+  h += "<table style='width:100%;font-size:12px;border-collapse:collapse'><thead><tr style='border-bottom:1px solid rgba(255,255,255,.07)'>";
+  [{f:"id",l:"#"},{f:"",l:"IMG"},{f:"name",l:"NAME"},{f:"rating",l:"OVR"},{f:"position",l:"POS"},{f:"club",l:"CLUB"},{f:"rarity",l:"RARITY"},{f:"",l:"ACTIONS"}].forEach(function(col){
+    var sortIco = (S.sort.f===col.f && col.f) ? (S.sort.d==="asc"?" ^":" v") : "";
+    h += "<th style='padding:9px 13px;text-align:left;font-size:9px;font-weight:700;letter-spacing:.1em;color:#3d5478" + (col.f?";cursor:pointer":"") + "'" + (col.f?" onclick='srtBy(\""+col.f+"\")'":"") + ">" + col.l + sortIco + "</th>";
+  });
+  h += "</tr></thead><tbody>";
+
+  if (!filtered.length) {
+    h += "<tr><td colspan='8' style='padding:44px;text-align:center;color:#3d5478'>No results</td></tr>";
+  }
+  filtered.forEach(function(p){
+    var img = (S.assets.players||{})[p.id];
+    var edited = !!S.edits[p.id];
+    h += "<tr class='trow' style='border-bottom:1px solid rgba(255,255,255,.04)'>";
+    h += "<td style='padding:9px 13px;color:#3d5478;font-family:monospace;font-size:10px'>" + p.id + "</td>";
+    h += "<td style='padding:9px 13px'><div style='width:36px;height:36px;border-radius:7px;background:#152340;border:1px solid rgba(255,255,255,.07);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:12px'>";
+    if (img) h += "<img src='" + img + "' style='width:100%;height:100%;object-fit:cover'>";
+    else h += "&#9917;";
+    h += "</div></td>";
+    h += "<td style='padding:9px 13px'><div style='font-weight:600;color:#d0e4f5'>" + esc(p.name);
+    if (edited) h += " <span style='font-size:9px;background:rgba(232,168,19,.15);color:#e8a813;padding:1px 5px;border-radius:8px'>EDITED</span>";
+    h += "</div><div style='font-size:10px;color:#3d5478'>" + esc(p.nation||"") + "</div></td>";
+    h += "<td style='padding:9px 13px'><span style='font-family:\"Bebas Neue\",sans-serif;font-size:19px;color:" + ratcol(p.rating) + "'>" + p.rating + "</span></td>";
+    h += "<td style='padding:9px 13px'><span style='font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px;background:" + pcol(p.position) + ";color:#fff'>" + p.position + "</span></td>";
+    h += "<td style='padding:9px 13px;font-size:11px;color:#8aa8c8'>" + esc(p.club) + "</td>";
+    h += "<td style='padding:9px 13px'>" + rcls(p.rarity) + "</td>";
+    h += "<td style='padding:9px 13px'><div style='display:flex;gap:5px'>";
+    h += "<button class='btn btnB' style='padding:5px 9px;font-size:11px' onclick='openEdit(" + p.id + ")'>Edit</button>";
+    if (edited) h += "<button class='btn btnY' style='padding:5px 9px;font-size:11px' onclick='revert(" + p.id + ")'>Revert</button>";
+    h += "<button class='btn btnR' style='padding:5px 9px;font-size:11px' onclick='delP(" + p.id + ")'>Delete</button>";
+    h += "</div></td></tr>";
+  });
+  h += "</tbody></table></div></div>";
+  document.getElementById("main").innerHTML = h;
+
+  // Render rarity filter buttons via DOM (no inline onclick with string values)
+  var wrap = document.getElementById("rarbtnwrap");
+  if (wrap) {
+    ["","Legendary","Epic","Rare","Common"].forEach(function(r){
+      var btn = document.createElement("button");
+      var active = r===f.rar;
+      btn.textContent = r||"All";
+      btn.style.cssText = "font-size:10px;font-weight:700;padding:3px 9px;border-radius:18px;cursor:pointer;border:1px solid " + (active?rcol(r):"rgba(255,255,255,.1)") + ";background:" + (active?"rgba(0,0,0,.3)":"transparent") + ";color:" + (active?rcol(r):"#567") + ";font-family:inherit";
+      btn.onclick = (function(rv){ return function(){ S.filt.rar=rv; pgPlayers(); }; })(r);
+      wrap.appendChild(btn);
+    });
+  }
+}
+
+function srtBy(field) {
+  if (S.sort.f===field) S.sort.d = S.sort.d==="asc"?"desc":"asc";
+  else { S.sort.f=field; S.sort.d="asc"; }
+  pgPlayers();
+}
+
+function playerForm(p, img) {
+  var positions = ["GK","LB","CB","RB","CDM","CM","CAM","LW","RW","ST","CF"];
+  var rarities  = ["Common","Rare","Epic","Legendary"];
+  var clubs = [];
+  PLAYERS_DB.forEach(function(x){ if(clubs.indexOf(x.club)===-1) clubs.push(x.club); });
+  clubs.sort();
+
+  var h = "";
+  h += "<div style='display:flex;align-items:center;gap:12px;margin-bottom:15px'>";
+  h += "<div id='imgprev' style='width:54px;height:54px;border-radius:11px;background:#152340;border:1px solid rgba(255,255,255,.1);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0'>";
+  if (img) h += "<img src='" + img + "' style='width:100%;height:100%;object-fit:cover'>";
+  else h += "&#9917;";
+  h += "</div><div>";
+  h += "<div style='font-size:10px;font-weight:700;letter-spacing:.1em;color:#3d5478;margin-bottom:5px'>PLAYER IMAGE</div>";
+  h += "<label style='cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:5px 10px;border-radius:7px;background:#152340;border:1px solid rgba(255,255,255,.1);color:#4fc3f7'>Upload Image";
+  h += "<input type='file' accept='image/*' id='imgfile' style='display:none;width:auto;border:none;padding:0'></label>";
+  h += "</div></div>";
+
+  h += "<div style='display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:15px'>";
+
+  h += "<div style='grid-column:span 2'><label style='font-size:10px;font-weight:700;letter-spacing:.1em;color:#3d5478;display:block;margin-bottom:5px'>NAME</label>";
+  h += "<input id='pmName' value='" + esc(p.name) + "' placeholder='Player name'></div>";
+
+  h += "<div><label style='font-size:10px;font-weight:700;letter-spacing:.1em;color:#3d5478;display:block;margin-bottom:5px'>RATING <span id='ratnum' style='font-family:\"Bebas Neue\",sans-serif;font-size:18px;color:#00e676'>" + p.rating + "</span></label>";
+  h += "<input id='pmRat' type='range' min='50' max='99' value='" + p.rating + "' style='width:100%;accent-color:#00e676'></div>";
+
+  h += "<div><label style='font-size:10px;font-weight:700;letter-spacing:.1em;color:#3d5478;display:block;margin-bottom:5px'>NATIONALITY</label>";
+  h += "<input id='pmNat' value='" + esc(p.nation||"") + "' placeholder='e.g. Indonesia'></div>";
+
+  h += "<div><label style='font-size:10px;font-weight:700;letter-spacing:.1em;color:#3d5478;display:block;margin-bottom:5px'>POSITION</label>";
+  h += "<select id='pmPos'>";
+  positions.forEach(function(pos){ h += "<option value='" + pos + "'" + (pos===p.position?" selected":"") + ">" + pos + "</option>"; });
+  h += "</select></div>";
+
+  h += "<div><label style='font-size:10px;font-weight:700;letter-spacing:.1em;color:#3d5478;display:block;margin-bottom:5px'>RARITY</label>";
+  h += "<select id='pmRar'>";
+  rarities.forEach(function(r){ h += "<option value='" + r + "'" + (r===p.rarity?" selected":"") + ">" + r + "</option>"; });
+  h += "</select></div>";
+
+  h += "<div style='grid-column:span 2'><label style='font-size:10px;font-weight:700;letter-spacing:.1em;color:#3d5478;display:block;margin-bottom:5px'>CLUB</label>";
+  h += "<select id='pmClub'>";
+  clubs.forEach(function(c){ h += "<option value='" + esc(c) + "'" + (c===p.club?" selected":"") + ">" + esc(c) + "</option>"; });
+  h += "<option value='__custom__'>Other...</option>";
+  h += "</select>";
+  h += "<input id='pmClubC' placeholder='Custom club name' style='margin-top:7px;display:none'></div>";
+
+  h += "</div>";
+
+  // Card preview
+  h += "<div style='background:#0c1526;border-radius:11px;padding:13px;margin-bottom:15px'>";
+  h += "<div style='font-size:9px;font-weight:700;letter-spacing:.1em;color:#3d5478;margin-bottom:9px'>CARD PREVIEW</div>";
+  h += "<div id='cardprev' style='display:flex;justify-content:center'>" + miniCard(p, img) + "</div>";
+  h += "</div>";
+
+  h += "<div style='display:flex;gap:9px'>";
+  h += "<button class='btn btnD' style='flex:1' onclick='CM()'>Cancel</button>";
+  h += "<button id='pmsave' class='btn btnG' style='flex:1'>Save Changes</button>";
+  h += "</div>";
+  return h;
+}
+
+function miniCard(p, img) {
+  var bgmap = {Legendary:"#2e1c00",Epic:"#2d1050",Rare:"#0e2347",Common:"#2a2a42"};
+  var bdrmap = {Legendary:"rgba(232,168,19,.8)",Epic:"rgba(167,100,255,.7)",Rare:"rgba(96,165,250,.6)",Common:"rgba(148,163,184,.5)"};
+  var bg = bgmap[p.rarity]||bgmap.Common, bdr = bdrmap[p.rarity]||bdrmap.Common;
+  var r = "<div style='width:76px;border-radius:11px;border:2px solid " + bdr + ";background:" + bg + ";padding:7px;text-align:center'>";
+  r += "<div style='font-family:\"Bebas Neue\",sans-serif;font-size:17px;color:" + ratcol(p.rating||75) + "'>" + (p.rating||75) + "</div>";
+  r += "<div style='height:30px;display:flex;align-items:center;justify-content:center;margin:2px 0'>";
+  if (img) r += "<img src='" + img + "' style='width:28px;height:28px;border-radius:5px;object-fit:cover'>";
+  else r += "<span style='font-size:18px'>&#9917;</span>";
+  r += "</div>";
+  r += "<div style='font-size:7px;font-weight:700;color:#eef4ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>" + esc((p.name||"Player").split(" ").pop()) + "</div>";
+  r += "<span style='font-size:6px;font-weight:800;background:" + pcol(p.position||"ST") + ";color:#fff;border-radius:3px;padding:1px 4px;margin-top:2px;display:inline-block'>" + (p.position||"ST") + "</span>";
+  r += "</div>";
+  return r;
+}
+
+function bindForm(id) {
+  setTimeout(function(){
+    var rat = document.getElementById("pmRat");
+    var rnum = document.getElementById("ratnum");
+    if (rat && rnum) rat.oninput = function(){ rnum.textContent = rat.value; };
+
+    var clubSel = document.getElementById("pmClub");
+    var clubC = document.getElementById("pmClubC");
+    if (clubSel && clubC) clubSel.onchange = function(){ clubC.style.display = clubSel.value==="__custom__"?"block":"none"; };
+
+    var imgFile = document.getElementById("imgfile");
+    if (imgFile) imgFile.onchange = function(e){ handleFormImg(e, id); };
+  }, 30);
+}
+
+function handleFormImg(e, id) {
+  var file = e.target.files[0];
+  if (!file) return;
+  if (file.size>2097152){ toast("Max 2MB","err"); return; }
+  var r = new FileReader();
+  r.onload = function(ev){
+    var b64 = ev.target.result;
+    if (!S.assets.players) S.assets.players={};
+    S.assets.players[id] = b64;
+    var pr = document.getElementById("imgprev");
+    if (pr) pr.innerHTML = "<img src='" + b64 + "' style='width:100%;height:100%;object-fit:cover'>";
+    var cp = document.getElementById("cardprev");
+    if (cp) {
+      var pp = getPlayers().find(function(x){return x.id===id;}) || {rating:75,position:"ST",rarity:"Common",name:"Player"};
+      cp.innerHTML = miniCard(pp, b64);
+    }
+    saveAssets();
+    toast("Image uploaded!");
+  };
+  r.readAsDataURL(file);
+}
+
+function readForm() {
+  var club = document.getElementById("pmClub").value;
+  var cc = (document.getElementById("pmClubC")||{}).value||"";
+  return {
+    name:     document.getElementById("pmName").value.trim(),
+    rating:   parseInt(document.getElementById("pmRat").value),
+    position: document.getElementById("pmPos").value,
+    rarity:   document.getElementById("pmRar").value,
+    club:     club==="__custom__"?(cc||"Unknown"):club,
+    nation:   document.getElementById("pmNat").value.trim()
+  };
+}
+
+function openEdit(id) {
+  var p = getPlayers().find(function(x){return x.id===id;});
+  if (!p) return;
+  OM("EDIT PLAYER", playerForm(p, (S.assets.players||{})[id]));
+  document.getElementById("pmsave").onclick = function(){ saveEdit(id); };
+  bindForm(id);
+}
+
+function openAdd() {
+  var nid = Math.max.apply(null, PLAYERS_DB.map(function(p){return p.id;})) + 1;
+  var blank = {id:nid,name:"",rating:75,position:"ST",club:"PERSIB Bandung",rarity:"Common",nation:"Indonesia"};
+  OM("ADD PLAYER", playerForm(blank, null));
+  document.getElementById("pmsave").onclick = function(){
+    var d=readForm(); d.id=nid; S.edits[nid]=d; saveEdits();
+    CM(); toast((d.name||"Player")+" added!"); pgPlayers();
+  };
+  bindForm(nid);
+}
+
+function saveEdit(id) {
+  var d = readForm();
+  S.edits[id] = d;
+  saveEdits(); CM(); toast(d.name+" saved!"); pgPlayers();
+}
+
+function revert(id) {
+  var p = PLAYERS_DB.find(function(x){return x.id===id;});
+  confirm2("Revert Player","Remove edits for " + (p?p.name:"player") + "?", function(){
+    delete S.edits[id]; saveEdits(); toast("Reverted","info"); pgPlayers();
+  }, "Revert");
+}
+
+function delP(id) {
+  var p = getPlayers().find(function(x){return x.id===id;});
+  confirm2("Delete Player", "Delete \"" + (p?p.name:"player") + "\"? Cannot be undone.", function(){
+    S.edits[id] = {_del:true}; saveEdits(); toast((p?p.name:"Player")+" deleted","err"); pgPlayers();
+  }, "Delete");
+}
+
+function saveEdits() { localStorage.setItem("fc_admin_edits", JSON.stringify(S.edits)); }
+
+// ═══════════════════════════════════════════════════════
+// PACK MANAGER
+// ═══════════════════════════════════════════════════════
+function pgPacks() {
+  var rates = S.rates;
+  var tot = rates.Common+rates.Rare+rates.Epic+rates.Legendary;
+
+  var h = "<div style='display:grid;grid-template-columns:1fr 1fr;gap:18px'>";
+
+  h += "<div class='card' style='padding:18px'>";
+  h += "<div style='font-family:\"Bebas Neue\",sans-serif;font-size:15px;letter-spacing:.12em;margin-bottom:3px'>DROP RATE EDITOR</div>";
+  h += "<div style='font-size:11px;color:#3d5478;margin-bottom:18px'>Total: <span id='rattot' style='color:" + (tot===100?"#00e676":"#ff5252") + "'>" + tot + "</span>%</div>";
+
+  ["Legendary","Epic","Rare","Common"].forEach(function(r){
+    var v = rates[r];
+    h += "<div style='margin-bottom:18px'>";
+    h += "<div style='display:flex;align-items:center;justify-content:space-between;margin-bottom:7px'>";
+    h += "<span style='font-weight:700;font-size:13px;color:" + rcol(r) + "'>" + r + "</span>";
+    h += "<div style='display:flex;align-items:center;gap:5px'>";
+    h += "<input id='rate" + r + "' type='number' min='0' max='100' value='" + v + "' style='width:58px;text-align:center;font-family:\"Bebas Neue\",sans-serif;font-size:17px;color:" + rcol(r) + ";padding:3px 5px' oninput='liveRates()'>";
+    h += "<span style='font-size:12px;color:#3d5478;font-weight:700'>%</span></div></div>";
+    h += "<div class='bar'><div id='brf" + r + "' class='barf' style='width:" + v + "%;background:" + rcol(r) + "'></div></div>";
+    h += "</div>";
+  });
+
+  h += "<div id='ratwarn' style='display:" + (tot!==100?"block":"none") + ";font-size:11px;font-weight:700;padding:7px 11px;border-radius:7px;background:rgba(255,82,82,.1);color:#ff5252;border:1px solid rgba(255,82,82,.25);margin-bottom:11px'>Total must equal 100%</div>";
+  h += "<div style='display:flex;gap:9px'>";
+  h += "<button class='btn btnD' style='flex:1' onclick='resetRates()'>Reset</button>";
+  h += "<button class='btn btnG' style='flex:1' onclick='saveRates()'>Save Drop Rates</button>";
+  h += "</div></div>";
+
+  h += "<div style='display:flex;flex-direction:column;gap:12px'>";
+  [{name:"BRONZE PACK",price:"300 Coins",col:"#cd7f32",odds:{Common:70,Rare:20,Epic:8,Legendary:2}},
+   {name:"GOLD PACK",  price:"750 Coins",col:"#fbbf24",odds:{Common:40,Rare:40,Epic:15,Legendary:5}},
+   {name:"LEGEND PACK",price:"200 Gems", col:"#ce93d8",odds:{Common:20,Rare:30,Epic:35,Legendary:15}}
+  ].forEach(function(pk){
+    h += "<div class='card' style='padding:15px;border-color:" + pk.col + "33'>";
+    h += "<div style='font-family:\"Bebas Neue\",sans-serif;font-size:14px;letter-spacing:.1em;color:" + pk.col + ";margin-bottom:2px'>" + pk.name + "</div>";
+    h += "<div style='font-size:10px;color:#3d5478;margin-bottom:10px'>" + pk.price + "</div>";
+    ["Legendary","Epic","Rare","Common"].forEach(function(r){
+      var pct=pk.odds[r];
+      h += "<div style='display:flex;align-items:center;gap:7px;margin-bottom:5px'>";
+      h += "<span style='font-size:10px;font-weight:700;width:65px;color:" + rcol(r) + "'>" + r + "</span>";
+      h += "<div class='bar' style='flex:1'><div class='barf' style='width:" + pct + "%;background:" + rcol(r) + "'></div></div>";
+      h += "<span style='font-size:10px;font-weight:700;color:#567;width:28px;text-align:right'>" + pct + "%</span></div>";
+    });
+    h += "</div>";
+  });
+  h += "</div></div>";
+  document.getElementById("main").innerHTML = h;
+}
+
+function liveRates() {
+  var tot=0;
+  ["Legendary","Epic","Rare","Common"].forEach(function(r){
+    var v=parseInt((document.getElementById("rate"+r)||{}).value)||0;
+    tot+=v;
+    var b=document.getElementById("brf"+r);
+    if(b) b.style.width=Math.min(v,100)+"%";
+  });
+  var tel=document.getElementById("rattot"), warn=document.getElementById("ratwarn");
+  if(tel){tel.textContent=tot;tel.style.color=tot===100?"#00e676":"#ff5252";}
+  if(warn) warn.style.display=tot===100?"none":"block";
+}
+
+function saveRates() {
+  var tot=0, nr={};
+  ["Legendary","Epic","Rare","Common"].forEach(function(r){
+    var v=parseInt((document.getElementById("rate"+r)||{}).value)||0;
+    nr[r]=v; tot+=v;
+  });
+  if(tot!==100){toast("Total must equal 100%","err");return;}
+  Object.assign(S.rates,nr);
+  localStorage.setItem("packRates",JSON.stringify(S.rates));
+  toast("Pack rates saved! Game will use new rates.");
+}
+
+function resetRates() {
+  S.rates={Common:70,Rare:20,Epic:8,Legendary:2};
+  localStorage.removeItem("packRates");
+  pgPacks(); toast("Reset to defaults","info");
+}
+
+// ═══════════════════════════════════════════════════════
+// UPLOAD ASSETS
+// ═══════════════════════════════════════════════════════
+function pgUploads() {
+  var a = S.assets;
+  var pc=Object.keys(a.players||{}).filter(function(k){return a.players[k];}).length;
+  var cc=Object.keys(a.clubs||{}).filter(function(k){return a.clubs[k];}).length;
+  var kc=Object.keys(a.cards||{}).filter(function(k){return a.cards[k];}).length;
+
+  var h = "";
+  h += "<div style='display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px'>";
+  [{l:"Player Images",n:pc,c:"#4fc3f7"},{l:"Club Logos",n:cc,c:"#00e676"},{l:"Card Skins",n:kc,c:"#e8a813"}].forEach(function(s){
+    h += "<div class='card' style='padding:14px;display:flex;align-items:center;gap:11px'>";
+    h += "<div style='font-size:22px'>&#127968;</div><div>";
+    h += "<div style='font-size:9px;font-weight:700;letter-spacing:.1em;color:#3d5478'>" + s.l.toUpperCase() + "</div>";
+    h += "<div style='font-family:\"Bebas Neue\",sans-serif;font-size:24px;color:" + s.c + "'>" + s.n + "</div></div></div>";
+  });
+  h += "</div>";
+
+  h += "<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:18px'>";
+
+  // Player images
+  h += "<div class='card' style='padding:16px'>";
+  h += "<div style='font-family:\"Bebas Neue\",sans-serif;font-size:13px;letter-spacing:.1em;color:#4fc3f7;margin-bottom:11px'>PLAYER IMAGES</div>";
+  h += "<div class='upzone' id='upPlayerZone'><div style='font-size:26px;margin-bottom:5px'>&#128247;</div><div style='font-size:12px;font-weight:600;color:#567'>Click to upload player image</div></div>";
+  if (pc>0) {
+    h += "<div style='margin-top:11px;max-height:180px;overflow-y:auto'>";
+    Object.keys(a.players||{}).forEach(function(id){
+      var src=a.players[id]; if(!src)return;
+      var p=PLAYERS_DB.find(function(x){return x.id==id;});
+      h += "<div style='display:flex;align-items:center;gap:9px;margin-bottom:7px'>";
+      h += "<img src='" + src + "' style='width:32px;height:32px;border-radius:7px;object-fit:cover;flex-shrink:0'>";
+      h += "<div style='flex:1;min-width:0'><div style='font-size:11px;font-weight:600;color:#d0e4f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>" + (p?esc(p.name):"ID:"+id) + "</div>";
+      h += "<div style='font-size:9px;color:#3d5478'>" + (p?esc(p.club):"") + "</div></div>";
+      h += "<button style='background:none;border:none;color:#ff5252;cursor:pointer;font-size:13px' data-del-player='" + id + "'>&#10005;</button></div>";
+    });
+    h += "</div>";
+  }
+  h += "</div>";
+
+  // Club logos
+  h += "<div class='card' style='padding:16px'>";
+  h += "<div style='font-family:\"Bebas Neue\",sans-serif;font-size:13px;letter-spacing:.1em;color:#00e676;margin-bottom:11px'>CLUB LOGOS</div>";
+  h += "<div class='upzone' id='upClubZone'><div style='font-size:26px;margin-bottom:5px'>&#127966;</div><div style='font-size:12px;font-weight:600;color:#567'>Click to upload club logo</div></div>";
+  if (cc>0) {
+    h += "<div style='margin-top:11px'>";
+    Object.keys(a.clubs||{}).forEach(function(name){
+      var src=a.clubs[name]; if(!src)return;
+      h += "<div style='display:flex;align-items:center;gap:9px;margin-bottom:7px'>";
+      h += "<img src='" + src + "' style='width:32px;height:32px;border-radius:7px;object-fit:cover;flex-shrink:0'>";
+      h += "<div style='flex:1;font-size:11px;font-weight:600;color:#d0e4f5'>" + esc(name) + "</div>";
+      h += "<button style='background:none;border:none;color:#ff5252;cursor:pointer;font-size:13px' data-del-club='" + esc(name) + "'>&#10005;</button></div>";
+    });
+    h += "</div>";
+  }
+  h += "</div>";
+
+  // Card backgrounds
+  h += "<div class='card' style='padding:16px'>";
+  h += "<div style='font-family:\"Bebas Neue\",sans-serif;font-size:13px;letter-spacing:.1em;color:#e8a813;margin-bottom:11px'>CARD BACKGROUNDS</div>";
+  ["Legendary","Epic","Rare","Common"].forEach(function(r){
+    var src=(a.cards||{})[r];
+    h += "<div style='display:flex;align-items:center;gap:9px;margin-bottom:9px'>";
+    if (src) h += "<img src='" + src + "' style='width:32px;height:44px;border-radius:5px;object-fit:cover;flex-shrink:0'>";
+    else h += "<div style='width:32px;height:44px;border-radius:5px;background:#152340;border:1px dashed rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:10px;color:#3d5478;flex-shrink:0'>?</div>";
+    h += "<div style='flex:1'>" + rcls(r) + "</div>";
+    if (src) h += "<button style='background:none;border:none;color:#ff5252;cursor:pointer;font-size:13px' data-del-card='" + r + "'>&#10005;</button>";
+    else h += "<button class='btn btnD' style='padding:3px 8px;font-size:10px' data-up-card='" + r + "'>Upload</button>";
+    h += "</div>";
+  });
+  h += "</div>";
+
+  h += "</div>";
+
+  h += "<div class='card' style='padding:16px'>";
+  h += "<div style='font-family:\"Bebas Neue\",sans-serif;font-size:13px;letter-spacing:.12em;color:#3d5478;margin-bottom:12px'>ASSET MANAGEMENT</div>";
+  h += "<div style='display:flex;flex-wrap:wrap;gap:9px;margin-bottom:10px'>";
+  h += "<button class='btn btnB' onclick='exportAssets()'>Export JSON</button>";
+  h += "<button class='btn btnG' style='position:relative;overflow:hidden'>";
+  h += "Import JSON<input type='file' accept='.json' id='importJson' style='position:absolute;inset:0;opacity:0;cursor:pointer;width:100%' onchange='importAssets(event)'>";
+  h += "</button>";
+  h += "<button class='btn btnR' onclick='clearAssets()'>Clear All</button>";
+  h += "</div>";
+  h += "<div style='font-size:11px;color:#3d5478'>Storage: <span style='color:#567'>" + lsSize() + "</span></div>";
+  h += "</div>";
+
+  document.getElementById("main").innerHTML = h;
+
+  // Bind upload zones and delete buttons via DOM
+  var upPZone = document.getElementById("upPlayerZone");
+  if (upPZone) {
+    var pInp = document.createElement("input");
+    pInp.type="file"; pInp.accept="image/*"; pInp.style.display="none";
+    pInp.onchange = handlePlayerUp;
+    document.body.appendChild(pInp);
+    upPZone.onclick = function(){ pInp.click(); };
+  }
+  var upCZone = document.getElementById("upClubZone");
+  if (upCZone) {
+    var cInp = document.createElement("input");
+    cInp.type="file"; cInp.accept="image/*"; cInp.style.display="none";
+    cInp.onchange = handleClubUp;
+    document.body.appendChild(cInp);
+    upCZone.onclick = function(){ cInp.click(); };
+  }
+
+  // Card upload buttons
+  document.querySelectorAll("[data-up-card]").forEach(function(btn){
+    btn.onclick = function(){
+      var r = btn.getAttribute("data-up-card");
+      var inp = document.createElement("input");
+      inp.type="file"; inp.accept="image/*"; inp.style.display="none";
+      inp.onchange = function(e){ handleCardUp(e, r); };
+      document.body.appendChild(inp);
+      inp.click();
+    };
+  });
+
+  // Delete buttons
+  document.querySelectorAll("[data-del-player]").forEach(function(btn){
+    var id = btn.getAttribute("data-del-player");
+    btn.onclick = function(){ confirm2("Delete","Remove player image?",function(){ delete S.assets.players[id]; saveAssets(); pgUploads(); },"Delete"); };
+  });
+  document.querySelectorAll("[data-del-club]").forEach(function(btn){
+    var name = btn.getAttribute("data-del-club");
+    btn.onclick = function(){ confirm2("Delete","Remove club logo?",function(){ delete S.assets.clubs[name]; saveAssets(); pgUploads(); },"Delete"); };
+  });
+  document.querySelectorAll("[data-del-card]").forEach(function(btn){
+    var r = btn.getAttribute("data-del-card");
+    btn.onclick = function(){ confirm2("Delete","Remove card background?",function(){ delete S.assets.cards[r]; saveAssets(); pgUploads(); },"Delete"); };
+  });
+}
+
+function handlePlayerUp(e) {
+  var file = e.target.files[0]; if(!file) return;
+  if(file.size>2097152){toast("Max 2MB","err");return;}
+  var reader = new FileReader();
+  reader.onload = function(ev){
+    S._pendImg = {src:ev.target.result};
+    var opts = getPlayers().map(function(p){ return "<option value='" + p.id + "'>" + p.id + ". " + esc(p.name) + " (" + esc(p.club) + ")</option>"; }).join("");
+    OM("ASSIGN PLAYER IMAGE",
+      "<div style='font-size:12px;color:#6b8aad;margin-bottom:11px'>Which player is this for?</div>" +
+      "<select id='assignPid' style='margin-bottom:12px'>" + opts + "</select>" +
+      "<div style='display:flex;justify-content:center;margin-bottom:12px'><img src='" + ev.target.result + "' style='width:70px;height:70px;border-radius:10px;object-fit:cover;border:1px solid rgba(255,255,255,.1)'></div>" +
+      "<div style='display:flex;gap:9px'><button class='btn btnD' style='flex:1' onclick='CM()'>Cancel</button><button class='btn btnG' style='flex:1' onclick='assignPlayer()'>Assign</button></div>"
+    );
+  };
+  reader.readAsDataURL(file);
+  e.target.value="";
+}
+
+function assignPlayer() {
+  var id = parseInt(document.getElementById("assignPid").value);
+  if(!S.assets.players) S.assets.players={};
+  S.assets.players[id] = S._pendImg.src;
+  saveAssets(); CM(); toast("Player image assigned!"); pgUploads();
+}
+
+function handleClubUp(e) {
+  var file = e.target.files[0]; if(!file) return;
+  if(file.size>2097152){toast("Max 2MB","err");return;}
+  var reader = new FileReader();
+  reader.onload = function(ev){
+    S._pendImg = {src:ev.target.result};
+    var clubs=[]; PLAYERS_DB.forEach(function(p){if(clubs.indexOf(p.club)===-1)clubs.push(p.club);}); clubs.sort();
+    var opts = clubs.map(function(c){ return "<option value='" + esc(c) + "'>" + esc(c) + "</option>"; }).join("");
+    OM("ASSIGN CLUB LOGO",
+      "<div style='font-size:12px;color:#6b8aad;margin-bottom:11px'>Which club is this logo for?</div>" +
+      "<select id='assignClub' style='margin-bottom:12px'>" + opts + "</select>" +
+      "<div style='display:flex;justify-content:center;margin-bottom:12px'><img src='" + ev.target.result + "' style='width:70px;height:70px;border-radius:10px;object-fit:cover;border:1px solid rgba(255,255,255,.1)'></div>" +
+      "<div style='display:flex;gap:9px'><button class='btn btnD' style='flex:1' onclick='CM()'>Cancel</button><button class='btn btnG' style='flex:1' onclick='assignClub()'>Assign</button></div>"
+    );
+  };
+  reader.readAsDataURL(file);
+  e.target.value="";
+}
+
+function assignClub() {
+  var name = document.getElementById("assignClub").value;
+  if(!S.assets.clubs) S.assets.clubs={};
+  S.assets.clubs[name] = S._pendImg.src;
+  saveAssets(); CM(); toast(name+" logo saved!"); pgUploads();
+}
+
+function handleCardUp(e, rarity) {
+  var file = e.target.files[0]; if(!file) return;
+  if(file.size>2097152){toast("Max 2MB","err");return;}
+  var r = new FileReader();
+  r.onload = function(ev){
+    if(!S.assets.cards) S.assets.cards={};
+    S.assets.cards[rarity] = ev.target.result;
+    saveAssets(); toast(rarity+" card background saved!"); pgUploads();
+  };
+  r.readAsDataURL(file);
+  e.target.value="";
+}
+
+function saveAssets() { localStorage.setItem("fc_admin_assets", JSON.stringify(S.assets)); }
+
+function exportAssets() {
+  var blob = new Blob([JSON.stringify(S.assets,null,2)],{type:"application/json"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href=url; a.download="fc-assets.json"; a.click();
+  URL.revokeObjectURL(url);
+  toast("Exported!");
+}
+
+function importAssets(e) {
+  var file=e.target.files[0]; if(!file) return;
+  var r = new FileReader();
+  r.onload = function(ev){
+    try { var d=JSON.parse(ev.target.result); Object.assign(S.assets,d); saveAssets(); toast("Imported!"); pgUploads(); }
+    catch(err) { toast("Invalid JSON","err"); }
+  };
+  r.readAsText(file);
+  e.target.value="";
+}
+
+function clearAssets() {
+  confirm2("Clear All Assets","Remove ALL uploaded images? Cannot be undone.",function(){
+    S.assets={players:{},clubs:{},cards:{}}; saveAssets(); toast("Cleared","err"); pgUploads();
+  },"Clear All");
+}
+
+
+// ═══════════════════════════════════════════════════════
+// USERS PAGE
+// ═══════════════════════════════════════════════════════
+function pgUsers() {
+  var raw = localStorage.getItem("fc_auth_users");
+  var users = {};
+  try { users = JSON.parse(raw || "{}"); } catch(e) {}
+
+  var userList = Object.keys(users).map(function(k) {
+    var u = users[k];
+    var dataKey = "fc_data_" + k;
+    var data = {};
+    try { data = JSON.parse(localStorage.getItem(dataKey) || "{}"); } catch(e) {}
+    var coins = 0, gems = 0, coll = 0, wins = 0;
+    try { coins = parseInt(JSON.parse(data.fc_coins || "0")); } catch(e) {}
+    try { gems  = parseInt(JSON.parse(data.fc_gems  || "0")); } catch(e) {}
+    try { coll  = JSON.parse(data.fc_collection || "[]").length; } catch(e) {}
+    try { var st = JSON.parse(data.fc_stats || "{}"); wins = st.wins||0; } catch(e) {}
+    return { username: k, avatar: u.avatar, createdAt: u.createdAt, coins: coins, gems: gems, coll: coll, wins: wins, hasData: !!raw };
+  });
+
+  // Check active session
+  var session = {};
+  try { session = JSON.parse(localStorage.getItem("fc_auth_session") || "{}"); } catch(e) {}
+
+  var h = "";
+
+  // Summary
+  h += "<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:18px'>";
+  h += "<div class='card' style='padding:14px'>";
+  h += "<div style='font-size:9px;font-weight:700;letter-spacing:.12em;color:#3d5478;margin-bottom:6px'>TOTAL USER</div>";
+  h += "<div style='font-family:'Bebas Neue',sans-serif;font-size:30px;color:#00e676'>" + userList.length + "</div></div>";
+  h += "<div class='card' style='padding:14px'>";
+  h += "<div style='font-size:9px;font-weight:700;letter-spacing:.12em;color:#3d5478;margin-bottom:6px'>AKTIF SEKARANG</div>";
+  h += "<div style='font-family:'Bebas Neue',sans-serif;font-size:30px;color:#4fc3f7'>" + (session.username ? "1" : "0") + "</div></div>";
+  if (session.username) {
+    h += "<div class='card' style='padding:14px'>";
+    h += "<div style='font-size:9px;font-weight:700;letter-spacing:.12em;color:#3d5478;margin-bottom:6px'>SEDANG LOGIN</div>";
+    h += "<div style='font-family:'Bebas Neue',sans-serif;font-size:18px;color:#e8a813;margin-top:4px'>" + esc(session.username.toUpperCase()) + "</div></div>";
+  }
+  h += "</div>";
+
+  if (!userList.length) {
+    h += "<div class='card' style='padding:40px;text-align:center;color:#3d5478'>";
+    h += "<div style='font-size:28px;margin-bottom:10px'>&#128100;</div>";
+    h += "<div style='font-size:13px'>Belum ada user terdaftar.</div>";
+    h += "<div style='font-size:11px;margin-top:6px'>User akan muncul di sini setelah mendaftar di game.</div></div>";
+    document.getElementById("main").innerHTML = h;
+    return;
+  }
+
+  // User table
+  h += "<div class='card' style='overflow:hidden'>";
+  h += "<div style='padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between'>";
+  h += "<div style='font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:.12em;color:#3d5478'>DAFTAR AKUN TERDAFTAR</div>";
+  h += "<button class='btn btnD' style='padding:5px 12px;font-size:11px' onclick='pgUsers()'>&#8635; Refresh</button></div>";
+  h += "<div style='overflow-x:auto'><table style='width:100%;font-size:12px;border-collapse:collapse'>";
+  h += "<thead><tr style='border-bottom:1px solid rgba(255,255,255,.07)'>";
+  ["AVATAR","USERNAME","TERDAFTAR","COINS","GEMS","KOLEKSI","MENANG","STATUS","AKSI"].forEach(function(col){
+    h += "<th style='padding:9px 13px;text-align:left;font-size:9px;font-weight:700;letter-spacing:.1em;color:#3d5478'>" + col + "</th>";
+  });
+  h += "</tr></thead><tbody>";
+
+  userList.sort(function(a,b){ return b.createdAt - a.createdAt; });
+  userList.forEach(function(u){
+    var isActive = session.username === u.username;
+    var dateStr = u.createdAt ? new Date(u.createdAt).toLocaleDateString("id-ID") : "-";
+    h += "<tr class='trow' style='border-bottom:1px solid rgba(255,255,255,.04)'>";
+    // Avatar
+    h += "<td style='padding:9px 13px'>";
+    h += "<div style='width:34px;height:34px;border-radius:50%;background:#152340;border:1px solid rgba(255,255,255,.1);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:16px'>";
+    if (u.avatar) h += "<img src='" + u.avatar + "' style='width:100%;height:100%;object-fit:cover'>";
+    else h += "&#128100;";
+    h += "</div></td>";
+    // Username
+    h += "<td style='padding:9px 13px'><div style='font-weight:700;color:#d0e4f5'>" + esc(u.username) + "</div></td>";
+    // Terdaftar
+    h += "<td style='padding:9px 13px;font-size:11px;color:#567'>" + dateStr + "</td>";
+    // Game data
+    h += "<td style='padding:9px 13px'><span style='font-family:'Bebas Neue',sans-serif;color:#e8a813'>" + u.coins.toLocaleString() + "</span></td>";
+    h += "<td style='padding:9px 13px'><span style='font-family:'Bebas Neue',sans-serif;color:#ce93d8'>" + u.gems + "</span></td>";
+    h += "<td style='padding:9px 13px'><span style='font-family:'Bebas Neue',sans-serif;color:#4fc3f7'>" + u.coll + "</span></td>";
+    h += "<td style='padding:9px 13px'><span style='font-family:'Bebas Neue',sans-serif;color:#00e676'>" + u.wins + "</span></td>";
+    // Status
+    h += "<td style='padding:9px 13px'>";
+    if (isActive) h += "<span style='font-size:10px;font-weight:700;padding:3px 8px;border-radius:10px;background:rgba(0,230,118,.15);color:#00e676;border:1px solid rgba(0,230,118,.3)'>AKTIF</span>";
+    else          h += "<span style='font-size:10px;color:#3d5478'>offline</span>";
+    h += "</td>";
+    // Actions
+    h += "<td style='padding:9px 13px'><div style='display:flex;gap:6px'>";
+    h += "<button class='btn btnB' style='padding:4px 9px;font-size:10px' data-view='" + esc(u.username) + "'>Detail</button>";
+    if (!isActive) h += "<button class='btn btnR' style='padding:4px 9px;font-size:10px' data-del-user='" + esc(u.username) + "'>Hapus</button>";
+    h += "</div></td>";
+    h += "</tr>";
+  });
+
+  h += "</tbody></table></div></div>";
+  document.getElementById("main").innerHTML = h;
+  document.querySelectorAll("[data-view]").forEach(function(b){ b.onclick=function(){ viewUserData(b.getAttribute("data-view")); }; });
+  document.querySelectorAll("[data-del-user]").forEach(function(b){ b.onclick=function(){ deleteUser(b.getAttribute("data-del-user")); }; });
+}
+
+function viewUserData(username) {
+  var dataKey = "fc_data_" + username.toLowerCase();
+  var data = {};
+  try { data = JSON.parse(localStorage.getItem(dataKey) || "{}"); } catch(e) {}
+
+  var coins=0, gems=0, coll=0, wins=0, losses=0, draws=0, packs=0, manXp=0, squad=[];
+  try { coins  = parseInt(JSON.parse(data.fc_coins  || "0")); } catch(e) {}
+  try { gems   = parseInt(JSON.parse(data.fc_gems   || "0")); } catch(e) {}
+  try { coll   = JSON.parse(data.fc_collection || "[]").length; } catch(e) {}
+  try { squad  = JSON.parse(data.fc_squad || "[]").filter(function(x){return x;}); } catch(e) {}
+  try { manXp  = parseInt(JSON.parse(data.fc_manager_xp || "0")); } catch(e) {}
+  try {
+    var st = JSON.parse(data.fc_stats || "{}");
+    wins=st.wins||0; losses=st.losses||0; draws=st.draws||0; packs=st.packsOpened||0;
+  } catch(e) {}
+
+  var h = "";
+  h += "<div style='margin-bottom:14px;font-size:11px;color:#567'>Data tersimpan untuk akun <b style='color:#d0e4f5'>" + esc(username) + "</b></div>";
+  h += "<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:9px'>";
+  [{l:"COINS",v:coins.toLocaleString(),c:"#e8a813"},{l:"GEMS",v:gems,c:"#ce93d8"},
+   {l:"KOLEKSI",v:coll,c:"#4fc3f7"},{l:"SQUAD",v:squad.length+"/11",c:"#00e676"},
+   {l:"MENANG",v:wins,c:"#00e676"},{l:"KALAH",v:losses,c:"#ff5252"},
+   {l:"SERI",v:draws,c:"#ffd600"},{l:"PACKS",v:packs,c:"#4fc3f7"},
+   {l:"MANAGER XP",v:manXp,c:"#ce93d8"}
+  ].forEach(function(s){
+    h += "<div style='background:#0c1526;border-radius:9px;padding:10px;text-align:center'>";
+    h += "<div style='font-size:8px;font-weight:700;letter-spacing:.1em;color:#3d5478'>" + s.l + "</div>";
+    h += "<div style='font-family:'Bebas Neue',sans-serif;font-size:20px;color:" + s.c + "'>" + s.v + "</div></div>";
+  });
+  h += "</div>";
+  h += "<div style='margin-top:14px;font-size:11px;color:#3d5478'>Data yang tersimpan di localStorage: " + Object.keys(data).length + " keys</div>";
+
+  OM("DATA USER: " + username.toUpperCase(), h);
+}
+
+function deleteUser(username) {
+  confirm2(
+    "Hapus Akun",
+    "Hapus akun '" + username + "' beserta semua data gamenya? Tidak bisa dibatalkan.",
+    function(){
+      var users = {};
+      try { users = JSON.parse(localStorage.getItem("fc_auth_users") || "{}"); } catch(e) {}
+      delete users[username.toLowerCase()];
+      localStorage.setItem("fc_auth_users", JSON.stringify(users));
+      localStorage.removeItem("fc_data_" + username.toLowerCase());
+      toast(username + " dihapus", "err");
+      pgUsers();
+    },
+    "Hapus"
+  );
+}
+
+</script>
+</body>
+</html>
